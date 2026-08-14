@@ -1,0 +1,2018 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTGO - Gestão Inteligente para Franqueados Natura</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- ===== FEATHER ICONS (Biblioteca de ícones minimalistas) ===== -->
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8fafc;
+            color: #1a1a2e;
+        }
+
+        /* ===== ÍCONES PERSONALIZADOS ===== */
+        .icon-svg {
+            width: 24px;
+            height: 24px;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+            flex-shrink: 0;
+        }
+
+        .icon-svg.large {
+            width: 40px;
+            height: 40px;
+        }
+
+        .icon-svg.xlarge {
+            width: 60px;
+            height: 60px;
+        }
+
+        .icon-svg.primary {
+            color: #0b4f6c;
+        }
+
+        .icon-svg.gold {
+            color: #fbbf24;
+        }
+
+        .icon-svg.green {
+            color: #34d399;
+        }
+
+        .icon-svg.white {
+            color: #ffffff;
+        }
+
+        .icon-svg.gray {
+            color: #64748b;
+        }
+
+        .icon-bg {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(11, 79, 108, 0.08);
+            border-radius: 12px;
+            padding: 10px;
+            transition: all 0.3s;
+        }
+
+        .icon-bg:hover {
+            background: rgba(11, 79, 108, 0.15);
+            transform: scale(1.05);
+        }
+
+        /* ===== HEADER ===== */
+        .header-landing {
+            background: linear-gradient(135deg, #0b4f6c 0%, #022c3a 100%);
+            padding: 16px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+        }
+
+        .header-landing .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-text {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-text img {
+            height: 40px;
+            width: auto;
+        }
+
+        .logo-text span {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span .highlight {
+            color: #fbbf24;
+        }
+
+        .btn-cta-header {
+            background: #fbbf24;
+            color: #0b4f6c;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-cta-header:hover {
+            background: #fcd34d;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(251, 191, 36, 0.4);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            padding: 140px 20px 80px;
+            background: linear-gradient(135deg, #0b4f6c 0%, #022c3a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.08), transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(52, 211, 153, 0.06), transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 58px;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+
+
+        .hero-content h1 .highlight {
+            color: #fbbf24;
+        }
+
+        .hero-content h1 .highlight-green {
+            color: #34d399;
+        }
+
+
+        .hero-content p {
+            font-size: 18px;
+            color: rgba(255,255,255,0.85);
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .hero-badges {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .hero-badge {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #ffffff;
+            border: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero-badge .icon-svg {
+            width: 16px;
+            height: 16px;
+            color: #fbbf24;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #fbbf24;
+            color: #0b4f6c;
+            padding: 14px 36px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary:hover {
+            background: #fcd34d;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(251, 191, 36, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: #ffffff;
+            padding: 14px 36px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 16px;
+            border: 2px solid rgba(255,255,255,0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image-placeholder {
+            width: 100%;
+            aspect-ratio: 16/10;
+            background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+            border-radius: 16px;
+            border: 2px dashed rgba(255,255,255,0.15);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.5);
+            text-align: center;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-image-placeholder .icon-svg {
+            width: 64px;
+            height: 64px;
+            color: #fbbf24;
+            margin-bottom: 10px;
+        }
+
+        .hero-image-placeholder .title {
+            font-size: 18px;
+            color: rgba(255,255,255,0.7);
+            font-weight: 600;
+        }
+
+        .hero-image-placeholder .sub {
+            font-size: 13px;
+            margin-top: 8px;
+            color: rgba(255,255,255,0.4);
+        }
+
+        .hero-image-placeholder .tags {
+            margin-top: 20px;
+            display: flex;
+            gap: 30px;
+            color: rgba(255,255,255,0.3);
+            font-size: 12px;
+        }
+
+        .hero-image-placeholder .tags span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hero-image-placeholder .tags .icon-svg {
+            width: 14px;
+            height: 14px;
+            color: rgba(255,255,255,0.3);
+        }
+
+        /* ===== SEÇÃO: 10 ANOS ===== */
+        .section-10years {
+            padding: 80px 20px;
+            background: #ffffff;
+        }
+
+        .section-10years .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .years-banner {
+            background: linear-gradient(135deg, #0b4f6c, #022c3a);
+            border-radius: 20px;
+            padding: 50px 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .years-banner .number {
+            font-size: 64px;
+            font-weight: 900;
+            color: #fbbf24;
+            line-height: 1;
+        }
+
+        .years-banner .text {
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: 600;
+            max-width: 500px;
+        }
+
+        .years-banner .text span {
+            color: #fbbf24;
+        }
+
+        .years-banner .sub {
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+            font-weight: 300;
+        }
+
+        .years-stats {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .years-stats .stat {
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .years-stats .stat .number {
+            font-size: 28px;
+            font-weight: 700;
+            color: #fbbf24;
+        }
+
+        .years-stats .stat .label {
+            font-size: 13px;
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* ===== SEÇÃO: PROBLEMA E SOLUÇÃO ===== */
+        .section-problem {
+            padding: 80px 20px;
+            background: #f1f5f9;
+        }
+
+        .section-problem .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #0b4f6c;
+        }
+
+        .section-title h2 .highlight {
+            color: #fbbf24;
+        }
+
+        .section-title p {
+            color: #64748b;
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .problem-list,
+        .solution-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .problem-item,
+        .solution-item {
+            background: #ffffff;
+            padding: 18px 22px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .problem-item {
+            border-left: 4px solid #ef4444;
+        }
+
+        .solution-item {
+            border-left: 4px solid #34d399;
+        }
+
+        .problem-item:hover,
+        .solution-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .problem-item .icon-svg {
+            color: #ef4444;
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .solution-item .icon-svg {
+            color: #34d399;
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .problem-item strong,
+        .solution-item strong {
+            color: #0b4f6c;
+        }
+
+        .problem-item .text,
+        .solution-item .text {
+            font-size: 14px;
+            color: #1a1a2e;
+        }
+
+        /* ===== SEÇÃO: RECURSOS ===== */
+        .section-features {
+            padding: 80px 20px;
+            background: #ffffff;
+        }
+
+        .section-features .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .feature-card {
+            background: #f8fafc;
+            padding: 32px 28px;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid #e2e8f0;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(11, 79, 108, 0.08);
+            border-color: #0b4f6c;
+        }
+
+        .feature-card .icon-wrapper {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(11, 79, 108, 0.06);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 16px;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover .icon-wrapper {
+            background: rgba(11, 79, 108, 0.12);
+            transform: scale(1.05);
+        }
+
+        .feature-card .icon-wrapper .icon-svg {
+            width: 32px;
+            height: 32px;
+            color: #0b4f6c;
+        }
+
+        .feature-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0b4f6c;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* ===== SEÇÃO: PLANOS ===== */
+        .section-plans {
+            padding: 80px 20px;
+            background: #f1f5f9;
+        }
+
+        .section-plans .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .plan-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+        }
+
+        .plan-card.popular {
+            border-color: #fbbf24;
+            background: #fffbeb;
+        }
+
+        .plan-card.popular .badge {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: #fbbf24;
+            color: #0b4f6c;
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .plan-card .icon-wrapper {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(11, 79, 108, 0.06);
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 16px;
+        }
+
+        .plan-card .icon-wrapper .icon-svg {
+            width: 32px;
+            height: 32px;
+            color: #0b4f6c;
+        }
+
+        .plan-card.popular .icon-wrapper .icon-svg {
+            color: #fbbf24;
+        }
+
+        .plan-card .name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0b4f6c;
+        }
+
+        .plan-card .price {
+            font-size: 40px;
+            font-weight: 900;
+            color: #0b4f6c;
+            margin: 15px 0;
+        }
+
+        .plan-card .price span {
+            font-size: 16px;
+            font-weight: 400;
+            color: #64748b;
+        }
+
+        .plan-card .description {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .plan-card .features-list {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+            margin: 20px 0;
+        }
+
+        .plan-card .features-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .plan-card .features-list li:last-child {
+            border-bottom: none;
+        }
+
+        .plan-card .features-list .icon-svg {
+            width: 16px;
+            height: 16px;
+            color: #34d399;
+            flex-shrink: 0;
+        }
+
+        .plan-card .features-list .icon-svg.muted {
+            color: #94a3b8;
+        }
+
+        .btn-plan {
+            background: #0b4f6c;
+            color: #ffffff;
+            padding: 12px 40px;
+            border-radius: 8px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-plan:hover {
+            background: #063a4f;
+            transform: translateY(-2px);
+        }
+
+        .btn-plan.popular-btn {
+            background: #fbbf24;
+            color: #0b4f6c;
+        }
+
+        .btn-plan.popular-btn:hover {
+            background: #fcd34d;
+        }
+
+        /* ===== SEÇÃO: DRE ===== */
+        .section-dre {
+            padding: 80px 20px;
+            background: #ffffff;
+        }
+
+        .section-dre .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .dre-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .dre-content h2 {
+            font-size: 32px;
+            font-weight: 800;
+            color: #0b4f6c;
+        }
+
+        .dre-content h2 .highlight {
+            color: #fbbf24;
+        }
+
+        .dre-content p {
+            color: #64748b;
+            font-size: 16px;
+            line-height: 1.8;
+            margin: 15px 0;
+        }
+
+        .dre-highlight {
+            background: #f1f5f9;
+            padding: 20px 24px;
+            border-radius: 12px;
+            border-left: 4px solid #fbbf24;
+            margin: 20px 0;
+        }
+
+        .dre-highlight strong {
+            color: #0b4f6c;
+        }
+
+        .dre-highlight .icon-svg {
+            width: 16px;
+            height: 16px;
+            color: #34d399;
+            display: inline;
+            vertical-align: middle;
+        }
+
+        .dre-image-placeholder {
+            background: linear-gradient(135deg, #0b4f6c, #022c3a);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            color: #ffffff;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dre-image-placeholder .icon-svg {
+            width: 64px;
+            height: 64px;
+            color: #fbbf24;
+            margin-bottom: 15px;
+        }
+
+        .dre-image-placeholder .title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .dre-image-placeholder .sub {
+            color: rgba(255,255,255,0.6);
+            font-size: 13px;
+        }
+
+        .dre-image-placeholder .grid-preview {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            width: 100%;
+            max-width: 280px;
+            margin: 12px 0;
+        }
+
+        .dre-image-placeholder .grid-preview .cell {
+            background: rgba(255,255,255,0.05);
+            padding: 6px;
+            border-radius: 4px;
+            font-size: 11px;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .dre-image-placeholder .grid-preview .cell.header {
+            background: rgba(255,255,255,0.08);
+            color: rgba(255,255,255,0.7);
+            font-weight: 600;
+        }
+
+        .tags-list {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .tags-list .tag {
+            background: #f1f5f9;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #64748b;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tags-list .tag .icon-svg {
+            width: 14px;
+            height: 14px;
+            color: #0b4f6c;
+        }
+
+        /* ===== SEÇÃO: VÍDEO ===== */
+        .section-video {
+            padding: 80px 20px;
+            background: #f1f5f9;
+        }
+
+        .section-video .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .video-wrapper {
+            background: #000000;
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .video-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-placeholder {
+            background: linear-gradient(135deg, #0b4f6c, #022c3a);
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .video-placeholder:hover {
+            background: linear-gradient(135deg, #0d5f80, #033a4a);
+        }
+
+        .video-placeholder .icon-svg {
+            width: 72px;
+            height: 72px;
+            color: #fbbf24;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+
+        .video-placeholder:hover .icon-svg {
+            transform: scale(1.1);
+        }
+
+        .video-placeholder p {
+            font-size: 18px;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .video-placeholder .sub {
+            font-size: 13px;
+            color: rgba(255,255,255,0.3);
+            margin-top: 8px;
+        }
+
+        /* ===== SEÇÃO: DEPOIMENTOS ===== */
+        .section-testimonials {
+            padding: 80px 20px;
+            background: #ffffff;
+        }
+
+        .section-testimonials .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .testimonial-card {
+            background: #f8fafc;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+        }
+
+        .testimonial-card .stars {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 12px;
+        }
+
+        .testimonial-card .stars .icon-svg {
+            width: 18px;
+            height: 18px;
+            color: #fbbf24;
+            fill: #fbbf24;
+        }
+
+        .testimonial-card p {
+            color: #1a1a2e;
+            font-size: 15px;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        .testimonial-card .author {
+            margin-top: 15px;
+            font-weight: 600;
+            color: #0b4f6c;
+        }
+
+        .testimonial-card .author span {
+            font-weight: 400;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* ===== SEÇÃO: CTA FINAL ===== */
+        .section-cta {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #0b4f6c, #022c3a);
+        }
+
+        .section-cta .container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .section-cta h2 {
+            font-size: 40px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .section-cta h2 .highlight {
+            color: #fbbf24;
+        }
+
+        .section-cta p {
+            color: rgba(255,255,255,0.8);
+            font-size: 18px;
+            margin: 20px 0 30px;
+        }
+
+        .section-cta .btn-primary {
+            font-size: 20px;
+            padding: 16px 48px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #022c3a;
+            padding: 40px 20px;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .footer .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer .logo-text {
+            color: #ffffff;
+        }
+
+        .footer .logo-text span {
+            font-size: 18px;
+        }
+
+        .footer .links {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer .links a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 14px;
+        }
+
+        .footer .links a:hover {
+            color: #fbbf24;
+        }
+
+        .footer .copyright {
+            font-size: 13px;
+        }
+
+        /* ===== RESPONSIVO ===== */
+        @media (max-width: 1024px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-badges {
+                justify-content: center;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .features-grid,
+            .plans-grid,
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .problem-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dre-content {
+                grid-template-columns: 1fr;
+            }
+
+            .years-banner {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 32px;
+            }
+
+            .features-grid,
+            .plans-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title h2 {
+                font-size: 28px;
+            }
+
+            .header-landing .container {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .btn-cta-header {
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+            }
+
+            .plan-card.popular .badge {
+                right: 10px;
+                font-size: 10px;
+                padding: 2px 12px;
+            }
+
+            .years-banner .number {
+                font-size: 40px;
+            }
+
+            .section-cta h2 {
+                font-size: 28px;
+            }
+
+            .footer .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer .links {
+                justify-content: center;
+            }
+        }
+
+        /* ===== SCROLL ANIMATION ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+/* ===== SEÇÃO: DIFERENCIAL ===== */
+.section-diferencial {
+    padding: 80px 20px;
+    background: #ffffff;
+}
+
+.section-diferencial .container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.diferencial-content {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Card principal */
+.diferencial-card {
+    background: linear-gradient(135deg, #0b4f6c, #022c3a);
+    border-radius: 20px;
+    padding: 40px 50px;
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.diferencial-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.08), transparent 70%);
+    border-radius: 50%;
+}
+
+.diferencial-card .diferencial-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(251, 191, 36, 0.15);
+    border-radius: 50%;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.diferencial-card .diferencial-icon .icon-svg {
+    width: 40px;
+    height: 40px;
+    color: #fbbf24;
+}
+
+.diferencial-card h3 {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+}
+
+.diferencial-card h3 .highlight {
+    color: #fbbf24;
+}
+
+.diferencial-card p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.9);
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.diferencial-card p strong {
+    color: #fbbf24;
+}
+
+/* Grid dos itens */
+.diferencial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.diferencial-item {
+    background: #f8fafc;
+    border-radius: 16px;
+    padding: 28px 24px;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s;
+}
+
+.diferencial-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(11, 79, 108, 0.08);
+    border-color: #0b4f6c;
+}
+
+.diferencial-item .item-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(11, 79, 108, 0.06);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+    transition: all 0.3s;
+}
+
+.diferencial-item:hover .item-icon {
+    background: rgba(11, 79, 108, 0.12);
+    transform: scale(1.05);
+}
+
+.diferencial-item .item-icon .icon-svg {
+    width: 28px;
+    height: 28px;
+    color: #0b4f6c;
+}
+
+.diferencial-item h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0b4f6c;
+    margin-bottom: 8px;
+}
+
+.diferencial-item p {
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.diferencial-item p strong {
+    color: #0b4f6c;
+}
+
+/* Destaque final */
+.diferencial-destaque {
+    background: #f1f5f9;
+    border-radius: 16px;
+    padding: 24px 32px;
+    text-align: center;
+    border-left: 4px solid #fbbf24;
+}
+
+.diferencial-destaque .destaque-emoji {
+    font-size: 28px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.diferencial-destaque p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #1a1a2e;
+    margin: 0;
+}
+
+.diferencial-destaque p strong {
+    color: #0b4f6c;
+}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 1024px) {
+    .diferencial-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .diferencial-card {
+        padding: 30px 20px;
+    }
+
+    .diferencial-card h3 {
+        font-size: 22px;
+    }
+
+    .diferencial-card p {
+        font-size: 15px;
+    }
+
+    .diferencial-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .diferencial-destaque {
+        padding: 20px;
+    }
+
+    .diferencial-destaque p {
+        font-size: 15px;
+    }
+}
+
+
+
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header-landing">
+        <div class="container">
+            <div class="logo-text">
+                <img src="Logo.png" alt="GTGO">
+                <span>GT<span class="highlight">GO</span></span>
+            </div>
+            <div style="display: flex; gap: 15px; align-items: center;">
+                <a href="#plans" class="btn-cta-header">          
+                    Começar Agora
+                </a>
+                <a href="https://pedidos872.gtgo.com.br/" style="color: rgba(255,255,255,0.7); font-size: 14px; text-decoration: none; display: flex; align-items: center; gap: 6px;">
+                    Acessar Sistema
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+   <!-- ===== HERO ===== -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-badges">
+                <span class="hero-badge">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    +10 anos
+                </span>
+                <span class="hero-badge">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                    Especializado Natura
+                </span>
+                <span class="hero-badge">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    +1.000 pedidos
+                </span>
+            </div>
+            
+            <h1>
+                    <span class="highlight">Aumente seu Lucro</span> e organize seu financeiro em <span class="highlight-green">minutos</span>
+                </h1>
+                <p>
+                    Com a <span class="highlight-green">gestão inteligente</span> para franqueados Natura. A única ferramenta desenvolvida <strong>especificadamente para franqueados</strong>, com +10 anos de experiência no mercado Natura. 
+                    Tenha controle total sobre pedidos, boletos e produtos para <strong>aumentar seu lucro</strong>, organizar seu fluxo de caixa e DRE Natura em minutos. 
+                </p>
+<p>
+Descubra <strong>quanto você realmente ganha</strong> em cada produto, qual o <strong>preço médio de compra</strong> e onde focar suas estratégias de venda para <strong>maximizar seus resultados</strong>.
+                </p>
+
+
+<p>Clique para saber 
+    <a href="#diferencial" style="color: #fbbf24; font-weight: 600; text-decoration: none; transition: all 0.3s; border-bottom: 2px solid transparent;" 
+       onmouseover="this.style.borderBottomColor='#fbbf24'" 
+       onmouseout="this.style.borderBottomColor='transparent'">
+        NOSSO DIFERENCIAL
+    </a>
+</p>
+                        
+            <div class="hero-buttons">
+                <a href="#video" class="btn-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    Ver funcionando
+                </a>
+                <a href="#plans" class="btn-secondary">
+                    Conhecer Planos
+                </a>
+            </div>
+        </div>
+        
+       </section>
+
+<!-- ===== SEÇÃO: VÍDEO Exemplo (LOGO ABAIXO DO HERO) ===== -->
+<section class="section-video" id="video">
+    <div class="container">
+        <div class="section-title fade-in">
+            <h2>Veja como a GTGO pode <span class="highlight">aumentar seu lucro</span></h2>
+            <p>Assista ao vídeo completo e descubra todas as funcionalidades</p>
+        </div>
+        <div class="video-wrapper fade-in">
+            <div class="video-placeholder" onclick="carregarVideo()" id="videoPlaceholder">
+                <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <p>Clique para assistir</p>
+                <div class="sub"></div>
+            </div>
+            <div id="videoEmbed" style="display: none; width: 100%; height: 100%;">
+                <iframe src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SEÇÃO: 8 ANOS (AGORA LOGO ABAIXO DO VÍDEO) ===== -->
+<section class="section-10years">
+    <div class="container">
+        <div class="years-banner fade-in">
+            <div>
+                <div class="number">10+</div>
+                <div class="text">Anos de <span>experiência</span> no mercado Natura</div>
+                <div style="color: rgba(255,255,255,0.6); font-size: 14px; margin-top: 8px;">
+                    Uma solução criada <strong style="color: #fbbf24;">de franqueado para franqueado</strong>
+                </div>
+            </div>
+            <div class="years-stats">
+                <div class="stat">
+                    <div class="number">100%</div>
+                    <div class="label">Focado em Natura</div>
+                </div>
+                <div class="stat">
+                    <div class="number">Milhares de</div>
+                    <div class="label">Pedidos analisados</div>
+                </div>
+                <div class="stat">
+                    <div class="number">95%</div>
+                    <div class="label">Clientes satisfeitos</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- ===== SEÇÃO: PROBLEMA E SOLUÇÃO ===== -->
+    <section class="section-problem">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Do <span class="highlight">não otimizado</span> à <span class="highlight">eficiência</span></h2>
+                <p>Entendemos a dor do franqueado porque já passamos por ela</p>
+            </div>
+            <div class="problem-grid">
+                <div>
+                    <h3 style="font-size: 20px; font-weight: 700; color: #ef4444; margin-bottom: 16px; display: flex; align-items: center; gap: 10px;">
+                        <svg class="icon-svg" style="color: #ef4444;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                        Como era antes
+                    </h3>
+                    <div class="problem-list">
+                        <div class="problem-item fade-in">
+                            <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                            <div><strong>Horas perdidas</strong> <span class="text">organizando planilhas manualmente</span></div>
+                        </div>
+                        <div class="problem-item fade-in">
+                            <svg class="icon-svg" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            <div><strong>Dados dispersos</strong> <span class="text">em múltiplas planilhas sem integração</span></div>
+                        </div>
+                        <div class="problem-item fade-in">
+                            <svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            <div><strong>DRE atrasado</strong> <span class="text">por falta de organização dos boletos pagos</span></div>
+                        </div>
+                        <div class="problem-item fade-in">
+                            <svg class="icon-svg" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                            <div><strong>Sem visibilidade</strong> <span class="text">do preço médio de compra dos produtos</span></div>
+                        </div>
+                        <div class="problem-item fade-in">
+                            <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                            <div><strong>Desconto progressivo</strong> <span class="text">sem saber quando focar para otimizar lucro</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 style="font-size: 20px; font-weight: 700; color: #34d399; margin-bottom: 16px; display: flex; align-items: center; gap: 10px;">
+                        <svg class="icon-svg" style="color: #34d399;" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        Com a GTGO
+                    </h3>
+                    <div class="solution-list">
+                        <div class="solution-item fade-in">
+                            <svg class="icon-svg" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                            <div><strong>Tudo em minutos</strong> <span class="text">com dados organizados automaticamente</span></div>
+                        </div>
+                        <div class="solution-item fade-in">
+                            <svg class="icon-svg" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="8" y1="2" x2="8" y2="22"/><line x1="16" y1="2" x2="16" y2="22"/><line x1="2" y1="8" x2="22" y2="8"/><line x1="2" y1="16" x2="22" y2="16"/></svg>
+                            <div><strong>Dashboard completo</strong> <span class="text">com pedidos, boletos e produtos integrados</span></div>
+                        </div>
+                        <div class="solution-item fade-in">
+                            <svg class="icon-svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                            <div><strong>DRE facilitado</strong> <span class="text">com boletos pagos organizados para baixar</span></div>
+                        </div>
+                        <div class="solution-item fade-in">
+                            <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                            <div><strong>Preço médio de compra</strong> <span class="text">de cada produto para decisões inteligentes</span></div>
+                        </div>
+                        <div class="solution-item fade-in">
+                            <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+                            <div><strong>Margem de lucro individual</strong> <span class="text">para estratégias de venda precisas</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SEÇÃO: RECURSOS ===== -->
+    <section class="section-features">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Tudo que você <span class="highlight">precisa</span> em um só lugar</h2>
+                <p>Ferramentas completas para gestão inteligente da sua franquia</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="icon-wrapper">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    </div>
+                    <h3>Pedidos Detalhados</h3>
+                    <p>Organizados por mês com totais, pendências e valores pagos. Veja exatamente o que já foi pago e o que falta.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="icon-wrapper">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    </div>
+                    <h3>Boletos Inteligentes</h3>
+                    <p>Filtre por semana, mês ou atrasados. Saiba precisamente quanto precisa de caixa na proxima semana ou mês para pagar os boletos.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="icon-wrapper">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    </div>
+                    <h3>Análise de Produtos</h3>
+                    <p>Descubra o preço médio de compra, margem de lucro individual, produtos mais vendidos e maior lucro.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="icon-wrapper">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    </div>
+                    <h3>Margem de Lucro</h3>
+                    <p>Veja o lucro de cada produto em R$ e %. Saiba onde focar para aumentar seus ganhos.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="icon-wrapper">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M4 21V7l4-4 4 4 4-4 4 4v14"/><rect x="4" y="11" width="16" height="10"/><line x1="8" y1="15" x2="16" y2="15"/><line x1="8" y1="19" x2="12" y2="19"/></svg>
+                    </div>
+                    <h3>Relatórios Personalizados</h3>
+                    <p>Últimos 3, 7 ou 12 meses. Com ou sem atualização mensal ou semanal. Você escolhe o que precisa.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="icon-wrapper">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    </div>
+                    <h3>Exportação DRE</h3>
+                    <p>Baixe os boletos pagos formatados para apenas colar na planilha DRE da Natura em minutos. Tarefa que levava horas, resolvida!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+<!-- ===== SEÇÃO: DIFERENCIAL ===== -->
+<section class="section-diferencial" id="diferencial">
+    <div class="container">
+        <div class="section-title fade-in">
+            <h2>Nosso <span class="highlight">Diferencial</span></h2>
+            <p>O que nos torna únicos e mais otimizados para te atender</p>
+        </div>
+        
+        <div class="diferencial-content fade-in">
+            <div class="diferencial-card">
+                <div class="diferencial-icon">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+                </div>
+                <h3>100% Focado em Natura</h3>
+                <p>
+                    Não somos uma empresa genérica que atende diversos tipos de franquias ou lojas. 
+                    Nós somos <strong>100% focados na Natura</strong> com <strong>+10 anos de experiência</strong> no mercado. 
+                    Isso faz toda a diferença na qualidade das nossas soluções. Você pode aumentar seu lucro mensal em milhares de reais com ajustes certeiros e simples que passam desapercebidos.
+                </p>
+            </div>
+
+            <div class="diferencial-grid">
+                <div class="diferencial-item">
+                    <div class="item-icon">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="8" y1="2" x2="8" y2="22"/><line x1="16" y1="2" x2="16" y2="22"/><line x1="2" y1="8" x2="22" y2="8"/><line x1="2" y1="16" x2="22" y2="16"/></svg>
+                    </div>
+                    <div>
+                        <h4>Ecossistema Completo</h4>
+                        <p>Além da Gestão Inteligente, temos o <strong>APP DE METAS</strong> diário, <strong>CONFERÊNCIA DE NOTAS FISCAIS</strong> e outras soluções.</p>
+                    </div>
+                </div>
+
+                <div class="diferencial-item">
+                    <div class="item-icon">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    </div>
+                    <div>
+                        <h4>Atendimento Rápido</h4>
+                        <p>Nossos clientes têm suporte ágil e soluções reais, não respostas genéricas que não resolvem o problema.</p>
+                    </div>
+                </div>
+
+                <div class="diferencial-item">
+                    <div class="item-icon">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                    </div>
+                    <div>
+                        <h4>Consultoria</h4>
+                        <p>Oferecemos consultoria especializada que pode te ajudar a solucionar diferentes desafios. <a href="https://wa.me/5532998585685?text=Quero%20um%20plano%20personalizado%20GTGO" 
+       target="_blank" 
+       style="color: #fbbf24; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; transition: all 0.3s;">
+        Fale conosco
+    </a></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="diferencial-destaque">
+                <p>
+                    <strong>Isso faz toda a diferença:</strong> 
+                    soluções criadas por quem entende do dia a dia do franqueado Natura, 
+                    com tecnologia que realmente funciona e atendimento que resolve.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+    <!-- ===== SEÇÃO: DRE ===== -->
+    <section class="section-dre">
+        <div class="container">
+            <div class="dre-content">
+                <div class="fade-in">
+                    <h2>DRE da Natura <span class="highlight">pronto em minutos</span></h2>
+                    <p>
+                        Uma das maiores dores do responsavel pelo DRE é organizar os boletos pagos para entregar o DRE no formato que a Natura exige mensalmente.
+                    </p>
+                    <div class="dre-highlight">
+                        <svg class="icon-svg" style="width: 18px; height: 18px; display: inline; vertical-align: middle;" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        <strong>Com a GTGO:</strong> Selecione o mês, clique em "Baixar" e tenha o arquivo pronto para envio. 
+                        <span style="color: #34d399; font-weight: 600;">Tempo: de horas para minutos!</span>
+                    </div>
+                                        <div class="tags-list">
+                        <span class="tag">
+                            <svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            Dias organizados
+                        </span>
+                        <span class="tag">
+                            <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                            Valores por dia
+                        </span>
+                        <span class="tag">
+                            <svg class="icon-svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            Pronto para DRE
+                        </span>
+                    </div>
+                </div>
+                <div class="dre-image-placeholder fade-in">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    <div class="title">Arquivo DRE</div>
+                    <div class="grid-preview">
+                        <div class="cell header">Dia</div>
+                        <div class="cell header">Produtos</div>
+                        <div class="cell header">Royalties</div>
+                        <div class="cell">01</div>
+                        <div class="cell">R$ 150,00</div>
+                        <div class="cell">R$ 30,00</div>
+                        <div class="cell">02</div>
+                        <div class="cell">R$ 200,00</div>
+                        <div class="cell">R$ 40,00</div>
+                    </div>
+                    <div class="sub" style="margin-top: 12px;">Baixe em 1 clique</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- ===== SEÇÃO: PLANOS ===== -->
+<section class="section-plans" id="plans">
+    <div class="container">
+        <div class="section-title fade-in">
+            <h2>Escolha o plano <span class="highlight">ideal</span> para você</h2>
+            <p>
+                <span style="color: #fbbf24; font-weight: 700; font-size: 1.1em;">Oferta por tempo limitado!</span> 
+                Pacotes flexíveis para diferentes necessidades de gestão. 
+                Quer algo personalizado? 
+                <a href="https://wa.me/5532998585685?text=Quero%20um%20plano%20personalizado%20GTGO" 
+                   target="_blank" 
+                   style="color: #fbbf24; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; transition: all 0.3s;">
+                    Fale conosco
+                </a>
+            </p>
+<p>Temos planos de indicação, você pode acumular descontos de 10% até 50% ao indicar!</p>
+        </div>
+        <div class="plans-grid">
+            <!-- Plano 1: Básico -->
+            <div class="plan-card fade-in">
+                <div class="icon-wrapper">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                </div>
+                <div class="name">Básico</div>
+                <div class="price">
+                    <span style="text-decoration: line-through; color: #94a3b8; font-size: 0.7em; margin-right: 8px;">R$ 97</span>
+                    R$ 49
+                </div>
+                <div class="description">Ideal para quem quer começar a organizar seus dados</div>
+                <ul class="features-list">
+                    <li><svg class="icon-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Relatório do último mês</li>
+                    <li><svg class="icon-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Pedidos organizados por mês</li>
+                    <li><svg class="icon-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Boletos a pagar</li>
+                    <li><svg class="icon-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Produtos mais pedidos</li>                        
+                    <li><svg class="icon-svg muted" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> <span style="color: #94a3b8;">Exportação DRE</span></li>
+                </ul>
+                <button class="btn-plan" onclick="window.open('https://wa.me/5532998585685?text=Quero%20o%20plano%20B%C3%A1sico%20da%20GTGO', '_blank')">
+                    Tenho interesse →
+                </button>
+            </div>
+
+            <!-- Plano 2: Profissional (POPULAR) -->
+            <div class="plan-card fade-in">                
+                <div class="icon-wrapper">
+                    <svg class="icon-svg" style="color: #fbbf24;" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/><path d="M2 7v10"/><path d="M22 7v10"/></svg>
+                </div>
+                <div class="name">Profissional</div>
+                <div class="price">
+                    <span style="text-decoration: line-through; color: #94a3b8; font-size: 0.7em; margin-right: 8px;">R$ 147</span>
+                    R$ 88
+                </div>
+                <div class="description">O pacote funcional para gestão inteligente</div>
+                <ul class="features-list">
+                    <li><svg class="icon-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Relatório dos últimos 3 meses</li>
+                    <li><svg class="icon-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Boletos a pagar + pagos</li>
+                    <li><svg class="icon-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Preço médio de compra</li>
+                    <li><svg class="icon-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Pedidos organizados por mês</li>                        
+                    <li><svg class="icon-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Atualização mensal</li>
+                    <li><svg class="icon-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Exportação DRE completo</li>
+                </ul>
+                <button class="btn-plan" onclick="window.open('https://wa.me/5532998585685?text=Quero%20o%20plano%20Profissional%20da%20GTGO', '_blank')">
+                    Tenho interesse →
+                </button>
+            </div>
+
+            <!-- Plano 3: Premium -->
+            <div class="plan-card popular fade-in">
+                <div class="badge">⭐ MAIS POPULAR</div>
+                <div class="icon-wrapper">
+                    <svg class="icon-svg" style="color: #fbbf24;" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/><path d="M2 7v10"/><path d="M22 7v10"/></svg>
+                </div>
+                <div class="name">Premium</div>
+                <div class="price">
+                    <span style="text-decoration: line-through; color: #94a3b8; font-size: 0.7em; margin-right: 8px;">R$ 287</span>
+                    R$ 139
+                </div>
+                <div class="description">Para quem quer dados completos e atualizados</div>
+                <ul class="features-list">
+                    <li><svg class="icon-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Relatório dos últimos 12 meses</li>
+                    <li><svg class="icon-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Todos os dados do Profissional</li>
+                    <li><svg class="icon-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Análise de lucro por produto</li>
+                    <li><svg class="icon-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Produtos mais pedidos + lucro</li>
+                    <li><svg class="icon-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Margem de lucro individual</li>
+                    <li><svg class="icon-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Mais dados para estratégias de venda personalizadas</li>
+                    <li><svg class="icon-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Atualização semanal</li>                 
+                </ul>
+                <button class="btn-plan popular-btn" onclick="window.open('https://wa.me/5532998585685?text=Quero%20o%20plano%20Premium%20da%20GTGO', '_blank')">
+                    Tenho interesse →
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <!-- ===== SEÇÃO: VÍDEO ===== -->
+    <section class="section-video" id="video">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Veja a ferramenta em <span class="highlight">ação</span></h2>
+                <p>Assista ao resumo de como a GTGO pode transformar sua gestão</p>
+            </div>
+            <div class="video-wrapper fade-in">
+                <div class="video-placeholder" onclick="carregarVideo()" id="videoPlaceholder">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    <p>Clique para assistir</p>
+                    <div class="sub"></div>
+                </div>
+                <div id="videoEmbed" style="display: none; width: 100%; height: 100%;">
+                    <iframe src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SEÇÃO: DEPOIMENTOS ===== -->
+    <section class="section-testimonials">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>O que os franqueados <span class="highlight">dizem</span></h2>
+                <p>Depoimentos reais de quem já usa a GTGO</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card fade-in">
+                    <div class="stars">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                    <p>"A GTGO me ajudou muito. Eu perdia horas tentando fazer planilhas, agora em minutos tenho tudo organizado. O DRE da Natura que levava dias, hoje faço muito mais rápido."</p>
+                    <div class="author">A. <span>• Franqueada há 2 anos</span></div>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <div class="stars">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                    <p>"Saber o lucro individual e preço médio de compra de cada produto mudou minha estratégia de vendas. Passei a saber quando oferecer ou não oferecer mais items devido aos descontos progressivos para aumentar meu lucro. Minha margem aumentou 20%."</p>
+                    <div class="author">D. <span>• Franqueado há 3 anos</span></div>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <div class="stars">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                    <p>"A ferramenta é completa e fácil de usar. O relatório de boletos e pedidos realizados por mes e valores pagos é sensacional. Um pequeno investimento que recomendo para todo franqueado Natura que quer facilitar sua gestão e aumentar seu lucro."</p>
+                    <div class="author">G. <span>• Franqueada há 8 anos</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SEÇÃO: CTA FINAL ===== -->
+    <section class="section-cta">
+        <div class="container">
+            <h2 class="fade-in">
+                Pronto para <span class="highlight">aumentar seu lucro</span>?
+            </h2>
+            <p class="fade-in">
+                Junte-se a outros franqueados que já transformaram suas gestões com a GTGO. 
+                Fluxo de caixa claro. Maior lucro e gestão inteligente.
+            </p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="#plans" class="btn-primary fade-in">
+                    
+                    Começar Agora
+                </a>
+                <a href="https://wa.me/5532998585685?text=Quero%20saber%20mais%20sobre%20a%20GTGO" target="_blank" class="btn-secondary fade-in">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    Falar com Especialista
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="logo-text">
+                <img src="Logo.png" alt="GTGO" style="height: 30px;">
+                <span>GT<span style="color: #fbbf24;">GO</span></span>
+            </div>
+            <div class="links">
+                <a href="#plans">Planos</a>
+                <a href="#video">Video</a>
+                <a href="https://wa.me/5532998585685"target="_blank">Suporte</a>
+                <a href="https://wa.me/5532998585685"target="_blank">Contato</a>
+		<a href="https://wa.me/5532998585685"target="_blank">(32)99858-5685</a>
+            </div>
+            <div class="copyright">
+                © 2026 GTGO. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script>
+        // ===== FEATHER ICONS =====
+        feather.replace();
+
+        // ===== ANIMAÇÃO DE SCROLL =====
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            fadeElements.forEach(el => observer.observe(el));
+        });
+
+        // ===== CARREGAR VÍDEO =====
+        function carregarVideo() {
+            const placeholder = document.getElementById('videoPlaceholder');
+            const embed = document.getElementById('videoEmbed');
+            const iframe = embed.querySelector('iframe');
+
+            // SUBSTITUA "SEU_ID_DO_VIDEO" PELO ID DO SEU VÍDEO NO YOUTUBE
+            iframe.src = 'https://www.youtube.com/embed/SEU_ID_DO_VIDEO?autoplay=1&rel=0';
+
+            placeholder.style.display = 'none';
+            embed.style.display = 'block';
+        }
+
+        // ===== FUNÇÃO PARA REDIRECIONAR PARA WHATSAPP =====
+        function falarWhatsApp(mensagem) {
+            const numero = '5532998585685'; // SUBSTITUA PELO SEU NÚMERO
+            const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
+            window.open(url, '_blank');
+        }
+
+        // ===== LINKS DOS PLANOS PARA WHATSAPP =====
+        document.querySelectorAll('.btn-plan, .btn-cta-header').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                if (this.href && this.href.includes('wa.me')) {
+                    e.preventDefault();
+                    const mensagem = this.textContent.trim() || 'Quero saber mais sobre a GTGO';
+                    falarWhatsApp(mensagem);
+                }
+            });
+        });
+
+    </script>
+
+</body>
+</html>
