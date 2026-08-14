@@ -873,32 +873,35 @@
         }
 
         /* ===== SEÇÃO: VÍDEO ===== */
-        .section-video {
-            padding: 80px 20px;
-            background: #f1f5f9;
-        }
+.section-video {
+    padding: 80px 20px;
+    background: #f1f5f9;
+}
 
-        .section-video .container {
-            max-width: 900px;
-            margin: 0 auto;
-        }
+.section-video .container {
+    max-width: 1200px;  /* AUMENTEI PARA 1200px */
+    margin: 0 auto;
+}
 
-        .video-wrapper {
-            background: #000000;
-            border-radius: 16px;
-            overflow: hidden;
-            aspect-ratio: 16/9;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
-        }
+.video-wrapper {
+    background: #000000;
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 16/9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    width: 100%;  /* ADICIONEI */
+    max-width: 100%;  /* ADICIONEI */
+}
 
-        .video-wrapper iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
+.video-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;  /* ADICIONEI */
+}
 
         .video-placeholder {
             background: linear-gradient(135deg, #0b4f6c, #022c3a);
@@ -1850,25 +1853,25 @@ Descubra <strong>quanto você realmente ganha</strong> em cada produto, qual o <
 </section>
 
 
-    <!-- ===== SEÇÃO: VÍDEO ===== -->
-    <section class="section-video" id="video">
-        <div class="container">
-            <div class="section-title fade-in">
-                <h2>Veja a ferramenta em <span class="highlight">ação</span></h2>
-                <p>Assista ao resumo de como a GTGO pode transformar sua gestão</p>
+   <!-- ===== SEÇÃO: VÍDEO ===== -->
+<section class="section-video" id="video">
+    <div class="container">
+        <div class="section-title fade-in">
+            <h2>Veja a ferramenta em <span class="highlight">ação</span></h2>
+            <p>Assista ao resumo de como a GTGO pode transformar sua gestão</p>
+        </div>
+        <div class="video-wrapper fade-in">
+            <div class="video-placeholder" onclick="carregarVideo()" id="videoPlaceholder">
+                <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <p>Clique para assistir</p>
+                <div class="sub"></div>
             </div>
-            <div class="video-wrapper fade-in">
-                <div class="video-placeholder" onclick="carregarVideo()" id="videoPlaceholder">
-                    <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                    <p>Clique para assistir</p>
-                    <div class="sub"></div>
-                </div>
-                <div id="videoEmbed" style="display: none; width: 100%; height: 100%;">
-                    <iframe src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                </div>
+            <div id="videoEmbed" style="display: none; width: 100%; height: 100%;">
+                <iframe src="" style="width: 100%; height: 100%; border: 0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
     <!-- ===== SEÇÃO: DEPOIMENTOS ===== -->
     <section class="section-testimonials">
@@ -1981,18 +1984,20 @@ Descubra <strong>quanto você realmente ganha</strong> em cada produto, qual o <
             fadeElements.forEach(el => observer.observe(el));
         });
 
-        // ===== CARREGAR VÍDEO =====
-        function carregarVideo() {
-            const placeholder = document.getElementById('videoPlaceholder');
-            const embed = document.getElementById('videoEmbed');
-            const iframe = embed.querySelector('iframe');
+       // ===== CARREGAR VÍDEO =====
+function carregarVideo() {
+    const placeholder = document.getElementById('videoPlaceholder');
+    const embed = document.getElementById('videoEmbed');
+    const iframe = embed.querySelector('iframe');
 
-            // SUBSTITUA "SEU_ID_DO_VIDEO" PELO ID DO SEU VÍDEO NO YOUTUBE
-             iframe.src = 'https://www.youtube.com/embed/NYqB2k_MasA?autoplay=1&rel=0';
+    iframe.src = 'https://www.youtube.com/embed/NYqB2k_MasA?autoplay=1&mute=1&rel=0&controls=1';
 
-            placeholder.style.display = 'none';
-            embed.style.display = 'block';
-        }
+    placeholder.style.display = 'none';
+    embed.style.display = 'block';
+    embed.style.width = '100%';
+    embed.style.height = '100%';
+}
+
 
         // ===== FUNÇÃO PARA REDIRECIONAR PARA WHATSAPP =====
         function falarWhatsApp(mensagem) {
