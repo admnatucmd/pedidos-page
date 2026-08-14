@@ -1471,12 +1471,12 @@ Descubra <strong>quanto você realmente ganha</strong> em cada produto, qual o <
             <p>Assista ao vídeo completo e descubra todas as funcionalidades</p>
         </div>
         <div class="video-wrapper fade-in">
-            <div class="video-placeholder" onclick="carregarVideo()" id="videoPlaceholder">
+            <div class="video-placeholder" onclick="carregarVideo()" id="videoPlaceholder1">
                 <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
                 <p>Clique para assistir</p>
                 <div class="sub"></div>
             </div>
-            <div id="videoEmbed" style="display: none; width: 100%; height: 100%;">
+            <div id="videoEmbed1" style="display: none; width: 100%; height: 100%;">
                 <iframe src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
         </div>
@@ -1851,22 +1851,21 @@ Descubra <strong>quanto você realmente ganha</strong> em cada produto, qual o <
     </div>
 </section>
 
-
-   <!-- ===== SEÇÃO: VÍDEO ===== -->
-<section class="section-video" id="video">
+<!-- ===== SEÇÃO: VÍDEO 2 ===== -->
+<section class="section-video" id="video2">
     <div class="container">
         <div class="section-title fade-in">
             <h2>Veja a ferramenta em <span class="highlight">ação</span></h2>
             <p>Assista ao resumo de como a GTGO pode transformar sua gestão</p>
         </div>
         <div class="video-wrapper fade-in">
-            <div class="video-placeholder" onclick="carregarVideo()" id="videoPlaceholder">
+            <div class="video-placeholder" onclick="carregarVideo2()" id="videoPlaceholder2">
                 <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
                 <p>Clique para assistir</p>
                 <div class="sub"></div>
             </div>
-            <div id="videoEmbed" style="display: none; width: 100%; height: 100%;">
-                <iframe src="" style="width: 100%; height: 100%; border: 0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <div id="videoEmbed2" style="display: none; width: 100%; height: 100%;">
+                <iframe src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
         </div>
     </div>
@@ -1983,10 +1982,10 @@ Descubra <strong>quanto você realmente ganha</strong> em cada produto, qual o <
             fadeElements.forEach(el => observer.observe(el));
         });
 
-       // ===== CARREGAR VÍDEO =====
-function carregarVideo() {
-    const placeholder = document.getElementById('videoPlaceholder');
-    const embed = document.getElementById('videoEmbed');
+       // ===== CARREGAR VÍDEO (REUTILIZÁVEL) =====
+function carregarVideo(id) {
+    const placeholder = document.getElementById('videoPlaceholder' + id);
+    const embed = document.getElementById('videoEmbed' + id);
     const iframe = embed.querySelector('iframe');
 
     iframe.src = 'https://www.youtube.com/embed/NYqB2k_MasA?rel=0&controls=1';
