@@ -874,7 +874,7 @@
 
         /* ===== SEÇÃO: VÍDEO ===== */
 .section-video {
-    padding: 10px 10px;
+    padding: 50px 15px;
     background: #f1f5f9;
 }
 
@@ -1471,7 +1471,7 @@ Descubra <strong>quanto você realmente ganha</strong> em cada produto, qual o <
             <p>Assista ao vídeo completo e descubra todas as funcionalidades</p>
         </div>
         <div class="video-wrapper fade-in">
-            <div class="video-placeholder" onclick="carregarVideo()" id="videoPlaceholder1">
+            <div class="video-placeholder" onclick="carregarVideo(1)" id="videoPlaceholder1">
                 <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
                 <p>Clique para assistir</p>
                 <div class="sub"></div>
@@ -1859,7 +1859,7 @@ Descubra <strong>quanto você realmente ganha</strong> em cada produto, qual o <
             <p>Assista ao resumo de como a GTGO pode transformar sua gestão</p>
         </div>
         <div class="video-wrapper fade-in">
-            <div class="video-placeholder" onclick="carregarVideo2()" id="videoPlaceholder2">
+            <div class="video-placeholder" onclick="carregarVideo(2)" id="videoPlaceholder2">
                 <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
                 <p>Clique para assistir</p>
                 <div class="sub"></div>
@@ -1995,7 +1995,6 @@ function carregarVideo(id) {
     embed.style.width = '100%';
     embed.style.height = '100%';
 }
-
 
         // ===== FUNÇÃO PARA REDIRECIONAR PARA WHATSAPP =====
         function falarWhatsApp(mensagem) {
